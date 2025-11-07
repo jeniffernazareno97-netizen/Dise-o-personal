@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SueloVivo - Manejo Sostenible del Suelo</title>
+    
+    <!-- Librerías externas -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/typed.js/2.0.12/typed.min.js"></script>
+    <link rel="stylesheet" href="https://unpkg.com/splitting@1.0.6/dist/splitting.css">
+    <script src="https://unpkg.com/splitting@1.0.6/dist/splitting.min.js"></script>
+    <link rel="icon" type="image/png" href="https://cdn-icons-png.flaticon.com/512/3954/3954852.png">
+    
+    <!-- CSS externo -->
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+    <!-- ===== PANEL DE ACCESIBILIDAD (NUEVO - NO MODIFICA CÓDIGO ORIGINAL) ===== -->
+    <div class="accessibility-panel">
+        <button class="accessibility-btn" onclick="zoomOut()" title="Disminuir tamaño de texto">A-</button>
+        <button class="accessibility-btn" onclick="resetZoom()" title="Tamaño normal">A</button>
+        <button class="accessibility-btn" onclick="zoomIn()" title="Aumentar tamaño de texto">A+</button>
+    </div>
+
+    <!-- ===== DECORACIÓN CURVILÍNEA ANIMADA ===== -->
+    <div class="curved-decoration" style="top: 10%; left: 5%; animation-delay: 0s;"></div>
+    <div class="curved-decoration" style="top: 40%; right: 5%; animation-delay: -3s;"></div>
+    <div class="curved-decoration" style="bottom: 20%; left: 10%; animation-delay: -5s;"></div>
+
+    <!-- ===== HEADER ===== -->
+    <header id="header">
+        <div class="nav-container">
+            <div class="logo" onclick="scrollToTop()">🌱 SueloVivo</div>
+            <nav>
+                <ul>
+                    <li><a href="#inicio" class="nav-link active">Inicio</a></li>
+                    <li><a href="#conceptos" class="nav-link">Conceptos</a></li>
+                    <li><a href="#simulador" class="nav-link">Simulador 3D</a></li>
+                    <li><a href="#practicas" class="nav-link">Prácticas</a></li>
+                    <li><a href="#tecnologias" class="nav-link">Tecnologías</a></li>
+                    <li><a href="#impacto" class="nav-link">Impacto</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ===== HERO SECTION CON GIF FULLSCREEN ===== -->
+    <section id="inicio" class="hero">
+        <div class="hero-content">
+            <h1 data-splitting>Manejo Sostenible del Suelo</h1>
+            <div class="typed-text" id="typed"></div>
+            <a href="#conceptos" class="btn-primary">Explorar Soluciones</a>
+        </div>
+    </section>
+
+    <!-- ===== CONCEPTO BÁSICO ===== -->
+    <section id="conceptos">
+        <h2 class="section-title reveal">Conceptos Fundamentales</h2>
+        
+        <div class="cards-grid">
+            <div class="concept-card reveal">
+                <div class="icon">🌱</div>
+                <h3>Manejo Sostenible</h3>
+                <p>Prácticas agrícolas que mantienen o mejoran la salud del suelo, evitando su degradación y garantizando productividad a largo plazo.</p>
+            </div>
+            
+            <div class="concept-card reveal">
+                <div class="icon">🌍</div>
+                <h3>Conservación Ambiental</h3>
+                <p>Protección y restauración de recursos naturales para mantener biodiversidad y evitar contaminación y erosión.</p>
+            </div>
+            
+            <div class="concept-card reveal">
+                <div class="icon">🌊</div>
+                <h3>Erosión del Suelo</h3>
+                <p>Proceso natural o acelerado por humanos donde la capa fértil es removida, comprometiendo la vida vegetal.</p>
+            </div>
+        </div>
+
+        <div class="stats-container reveal">
+            <div class="stat-box">
+                <span class="stat-number" data-target="75">0</span>
+                <p>% de suelo degradado evitable</p>
+            </div>
+            <div class="stat-box">
+                <span class="stat-number" data-target="25">0</span>
+                <p>cm de fertilidad perdidos/año</p>
+            </div>
+            <div class="stat-box">
+                <span class="stat-number" data-target="95">0</span>
+                <p>% de eficiencia con prácticas sostenibles</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== SIMULADOR 3D CON CUBOS HORIZONTALES ===== -->
+    <section id="simulador" class="simulator-section">
+        <h2 class="section-title reveal">Simulador de Suelo en 3D</h2>
+        <p style="text-align: center; font-size: 1.2rem; color: var(--color-3); margin-bottom: 2rem;" class="reveal">
+            🖱️ Arrastra para rotar los cubos de suelo
+        </p>
+        
+        <div class="soil-3d-container reveal">
+            <div class="soil-cubes" id="soilCubes">
+                <!-- Cubo 1: Hojarasca -->
+                <div class="soil-cube" data-layer="0">
+                    <div class="cube-face front">🍂<br>Hojarasca</div>
+                    <div class="cube-face back"></div>
+                    <div class="cube-face right"></div>
+                    <div class="cube-face left"></div>
+                    <div class="cube-face top"></div>
+                    <div class="cube-face bottom"></div>
+                </div>
+                
+                <!-- Cubo 2: Materia Orgánica -->
+                <div class="soil-cube" data-layer="1">
+                    <div class="cube-face front">🐛<br>Materia Orgánica</div>
+                    <div class="cube-face back"></div>
+                    <div class="cube-face right"></div>
+                    <div class="cube-face left"></div>
+                    <div class="cube-face top"></div>
+                    <div class="cube-face bottom"></div>
+                </div>
+                
+                <!-- Cubo 3: Humus -->
+                <div class="soil-cube" data-layer="2">
+                    <div class="cube-face front">🌿<br>Humus</div>
+                    <div class="cube-face back"></div>
+                    <div class="cube-face right"></div>
+                    <div class="cube-face left"></div>
+                    <div class="cube-face top"></div>
+                    <div class="cube-face bottom"></div>
+                </div>
+                
+                <!-- Cubo 4: Suelo Fértil -->
+                <div class="soil-cube" data-layer="3">
+                    <div class="cube-face front">🌱<br>Suelo Fértil</div>
+                    <div class="cube-face back"></div>
+                    <div class="cube-face right"></div>
+                    <div class="cube-face left"></div>
+                    <div class="cube-face top"></div>
+                    <div class="cube-face bottom"></div>
+                </div>
+                
+                <!-- Cubo 5: Subsuelo -->
+                <div class="soil-cube" data-layer="4">
+                    <div class="cube-face front">🪨<br>Subsuelo</div>
+                    <div class="cube-face back"></div>
+                    <div class="cube-face right"></div>
+                    <div class="cube-face left"></div>
+                    <div class="cube-face top"></div>
+                    <div class="cube-face bottom"></div>
+                </div>
+                
+                <!-- Cubo 6: Roca Madre -->
+                <div class="soil-cube" data-layer="5">
+                    <div class="cube-face front">🗿<br>Roca Madre</div>
+                    <div class="cube-face back"></div>
+                    <div class="cube-face right"></div>
+                    <div class="cube-face left"></div>
+                    <div class="cube-face top"></div>
+                    <div class="cube-face bottom"></div>
+                </div>
+            </div>
+        </div>
+        
+        <div style="display: flex; justify-content: center; gap: 2rem; margin-top: 2rem; flex-wrap: wrap;">
+            <button class="btn-primary" onclick="rotateSoil('left')">⬅️ Rotar Izquierda</button>
+            <button class="btn-primary" onclick="resetSoil()">🔄 Reset</button>
+            <button class="btn-primary" onclick="rotateSoil('right')">Rotar Derecha ➡️</button>
+        </div>
+    </section>
+
+    <!-- ===== PRÁCTICAS SOSTENIBLES ===== -->
+    <section id="practicas">
+        <h2 class="section-title reveal">Prácticas Sostenibles</h2>
+        
+        <div class="cards-grid">
+            <div class="concept-card reveal">
+                <div class="icon">♻️</div>
+                <h3>Fertilización Orgánica</h3>
+                <p>Uso de compost y estiércol para enriquecer el suelo naturalmente, promoviendo microbiota beneficiosa.</p>
+            </div>
+            
+            <div class="concept-card reveal">
+                <div class="icon">🔄</div>
+                <h3>Rotación de Cultivos</h3>
+                <p>Alternancia de especies para mejorar fertilidad, reducir plagas y prevenir agotamiento de nutrientes.</p>
+            </div>
+            
+            <div class="concept-card reveal">
+                <div class="icon">🌿</div>
+                <h3>Cobertura Vegetal</h3>
+                <p>Mantener plantas vivas o residuos para proteger el suelo de erosión y retener humedad.</p>
+            </div>
+            
+            <div class="concept-card reveal">
+                <div class="icon">🦠</div>
+                <h3>Biodiversidad del Suelo</h3>
+                <p>Variedad de organismos vivos (lombrices, bacterias, hongos) que contribuyen a la fertilidad natural.</p>
+            </div>
+            
+            <div class="concept-card reveal">
+                <div class="icon">💧</div>
+                <h3>Uso Racional del Agua</h3>
+                <p>Riego eficiente según necesidad del cultivo para no desperdiciar ni contaminar recursos hídricos.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== TECNOLOGÍAS DE CONSERVACIÓN ===== -->
+    <section id="tecnologias">
+        <h2 class="section-title reveal">Tecnologías para la Conservación</h2>
+        
+        <div class="tech-grid">
+            <div class="tech-card reveal">
+                <div class="tech-card-face tech-card-front">
+                    <div class="icon" style="font-size: 4rem;">⛰️</div>
+                    <h3>Terrazas</h3>
+                </div>
+                <div class="tech-card-face tech-card-back">
+                    <h4>Construcción de Terrazas</h4>
+                    <p>Estructuras en pendiente que reducen velocidad del agua, previniendo erosión y retienen sedimentos.</p>
+                </div>
+            </div>
+            
+            <div class="tech-card reveal">
+                <div class="tech-card-face tech-card-front">
+                    <div class="icon" style="font-size: 4rem;">🌳</div>
+                    <h3>Barreras Vegetativas</h3>
+                </div>
+                <div class="tech-card-face tech-card-back">
+                    <h4>Barreras Vegetativas</h4>
+                    <p>Filas de árboles o arbustos que actúan como cortavientos y fijan el suelo con sus raíces.</p>
+                </div>
+            </div>
+            
+            <div class="tech-card reveal">
+                <div class="tech-card-face tech-card-front">
+                    <div class="icon" style="font-size: 4rem;">🪨</div>
+                    <h3>Ingeniería Natural</h3>
+                </div>
+                <div class="tech-card-face tech-card-back">
+                    <h4>Ingeniería Natural</h4>
+                    <p>Uso de materiales locales (piedras, troncos) para crear estructuras de retención ecológicas.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== IMPACTO DE LA DEFORESTACIÓN ===== -->
+    <section id="impacto">
+        <h2 class="section-title reveal">Impacto de la Deforestación</h2>
+        
+        <div class="cards-grid">
+            <div class="concept-card reveal" style="border-left: 5px solid #e74c3c;">
+                <div class="icon">⚠️</div>
+                <h3>Pérdida de Fertilidad</h3>
+                <p>La eliminación de bosques expone el suelo a la erosión, perdiendo hasta 25 toneladas de tierra fértil por hectárea anual.</p>
+            </div>
+            
+            <div class="concept-card reveal" style="border-left: 5px solid #f39c12;">
+                <div class="icon">🌡️</div>
+                <h3>Desertificación</h3>
+                <p>Proceso irreversible donde el suelo pierde capacidad productiva, convirtiéndose en tierra estéril.</p>
+            </div>
+            
+            <div class="concept-card reveal" style="border-left: 5px solid #9b59b6;">
+                <div class="icon">🌊</div>
+                <h3>Contaminación Hídrica</h3>
+                <p>Sedimentos y químicos llegan a ríos y acuíferos, afectando ecosistemas acuáticos y agua potable.</p>
+            </div>
+        </div>
+        
+        <div style="text-align: center; margin-top: 3rem;" class="reveal">
+            <a href="#inicio" class="btn-primary">🌱 Actúa Ahora</a>
+        </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer>
+        <p>&copy; 2024 SueloVivo - Conservando el Futuro del Planeta</p>
+        <p style="margin-top: 1rem; font-size: 0.9rem;">🌍 Cada acción cuenta para proteger nuestro suelo</p>
+    </footer>
+
+    <!-- JavaScript externo -->
+    <script src="desarrollo.js"></script>
+</body>
+</html>
